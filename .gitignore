@@ -1,0 +1,23 @@
+# Secrets : jamais dans Git (slide 48)
+.env
+*.pem
+*.key
+
+# Environnements virtuels
+.venv/
+.venv*/
+
+# Données produites par le pipeline
+data_warehouse.sqlite
+*.sqlite
+staging/
+output/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Système
+.DS_Store

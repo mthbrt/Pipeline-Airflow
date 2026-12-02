@@ -1,0 +1,167 @@
+{
+ "batch": 0,
+ "batch_size": 1000,
+ "took": 85,
+ "query": {
+  "jurisdiction": [
+   "cc"
+  ],
+  "chamber": [
+   "civ1",
+   "civ2"
+  ],
+  "date_start": "2026-12-04",
+  "date_end": "2026-12-04",
+  "date_type": "creation"
+ },
+ "total": 5,
+ "previous_batch": null,
+ "next_batch": null,
+ "results": [
+  {
+   "id": "mock-20261204-001",
+   "source": "dila",
+   "jurisdiction": "cc",
+   "chamber": "civ2",
+   "number": "26-19.656",
+   "numbers": [
+    "26-19.656"
+   ],
+   "ecli": "ECLI:FR:CCASS:2026:C2MOCK0001",
+   "formation": "fp",
+   "publication": [
+    "n"
+   ],
+   "decision_date": "2026-12-04",
+   "update_date": "2026-12-04",
+   "type": "arret",
+   "solution": "rejet",
+   "summary": "Assurance multirisque habitation - Exclusion de garantie - Une clause d'exclusion n'est formelle et limitée que si elle permet à l'assuré de connaître exactement l'étendue de la garantie ; à défaut, elle doit être réputée non écrite. [décision fictive, données de test]",
+   "themes": [
+    "Assurance multirisque habitation",
+    "Exclusion de garantie"
+   ],
+   "contested": {
+    "date": "2024-07-01",
+    "title": "Cour d'appel de Bordeaux, 01/07/2024"
+   },
+   "text": "TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF "
+  },
+  {
+   "id": "mock-20261204-002",
+   "source": "dila",
+   "jurisdiction": "cc",
+   "chamber": "civ2",
+   "number": "26-22.858",
+   "numbers": [
+    "26-22.858"
+   ],
+   "ecli": "ECLI:FR:CCASS:2026:C2MOCK0002",
+   "formation": "fp",
+   "publication": [
+    "n"
+   ],
+   "decision_date": "2026-12-04",
+   "update_date": "2026-12-04",
+   "type": "arret",
+   "solution": "irrecevabilite",
+   "summary": "Accident de la circulation - Implication du véhicule - Est impliqué au sens de l'article 1er de la loi du 5 juillet 1985 tout véhicule terrestre à moteur qui est intervenu, à quelque titre que ce soit, dans la survenance de l'accident. [décision fictive, données de test]",
+   "themes": [
+    "Accident de la circulation",
+    "Implication du véhicule"
+   ],
+   "contested": {
+    "date": "2025-03-06",
+    "title": "Cour d'appel de Paris, 06/03/2025"
+   },
+   "text": "TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF "
+  },
+  {
+   "id": "mock-20261204-003",
+   "source": "dila",
+   "jurisdiction": "cc",
+   "chamber": "civ1",
+   "number": "26-12.325",
+   "numbers": [
+    "26-12.325"
+   ],
+   "ecli": "ECLI:FR:CCASS:2026:C1MOCK0003",
+   "formation": "fs",
+   "publication": [
+    "b"
+   ],
+   "decision_date": "2026-12-04",
+   "update_date": "2026-12-04",
+   "type": "arret",
+   "solution": "cassation",
+   "summary": "Prescription - Point de départ - Le délai de prescription de l'action en responsabilité court à compter de la réalisation du dommage ou de la date à laquelle il est révélé à la victime. [décision fictive, données de test]",
+   "themes": [
+    "Prescription",
+    "Point de départ"
+   ],
+   "contested": {
+    "date": "2025-06-22",
+    "title": "Cour d'appel de Poitiers, 22/06/2025"
+   },
+   "text": "TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF "
+  },
+  {
+   "id": "mock-20261204-004",
+   "source": "dila",
+   "jurisdiction": "cc",
+   "chamber": "civ2",
+   "number": "26-14.974",
+   "numbers": [
+    "26-14.974"
+   ],
+   "ecli": "ECLI:FR:CCASS:2026:C2MOCK0004",
+   "formation": "fp",
+   "publication": [
+    "b"
+   ],
+   "decision_date": "2026-12-04",
+   "update_date": "2026-12-04",
+   "type": "arret",
+   "solution": "rejet",
+   "summary": "Assurance multirisque habitation - Exclusion de garantie - Une clause d'exclusion n'est formelle et limitée que si elle permet à l'assuré de connaître exactement l'étendue de la garantie ; à défaut, elle doit être réputée non écrite. [décision fictive, données de test]",
+   "themes": [
+    "Assurance multirisque habitation",
+    "Exclusion de garantie"
+   ],
+   "contested": {
+    "date": "2025-04-16",
+    "title": "Cour d'appel de Paris, 16/04/2025"
+   },
+   "text": "TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF "
+  },
+  {
+   "id": "mock-20261204-005",
+   "source": "dila",
+   "jurisdiction": "cc",
+   "chamber": "civ1",
+   "number": "26-15.812",
+   "numbers": [
+    "26-15.812"
+   ],
+   "ecli": "ECLI:FR:CCASS:2026:C1MOCK0005",
+   "formation": "fs",
+   "publication": [
+    "n"
+   ],
+   "decision_date": "2026-12-04",
+   "update_date": "2026-12-04",
+   "type": "arret",
+   "solution": "rejet",
+   "summary": "Clauses abusives - Contrat de consommation - Le juge est tenu d'examiner d'office le caractère abusif d'une clause dès qu'il dispose des éléments de droit et de fait nécessaires à cet effet. [décision fictive, données de test]",
+   "themes": [
+    "Clauses abusives",
+    "Contrat de consommation"
+   ],
+   "contested": {
+    "date": "2025-12-01",
+    "title": "Cour d'appel de Poitiers, 01/12/2025"
+   },
+   "text": "TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF "
+  }
+ ]
+}

@@ -1,0 +1,370 @@
+{
+ "batch": 0,
+ "batch_size": 1000,
+ "took": 63,
+ "query": {
+  "jurisdiction": [
+   "cc"
+  ],
+  "chamber": [
+   "civ1",
+   "civ2"
+  ],
+  "date_start": "2026-11-30",
+  "date_end": "2026-11-30",
+  "date_type": "creation"
+ },
+ "total": 12,
+ "previous_batch": null,
+ "next_batch": null,
+ "results": [
+  {
+   "id": "mock-20261130-001",
+   "source": "dila",
+   "jurisdiction": "cc",
+   "chamber": "civ1",
+   "number": "26-10.199",
+   "numbers": [
+    "26-10.199"
+   ],
+   "ecli": "ECLI:FR:CCASS:2026:C1MOCK0001",
+   "formation": "fs",
+   "publication": [
+    "n"
+   ],
+   "decision_date": "2026-11-30",
+   "update_date": "2026-11-30",
+   "type": "arret",
+   "solution": "cassation",
+   "summary": "Contrat de prêt - Assurance emprunteur - Le banquier qui propose à son client d'adhérer à une assurance de groupe doit l'éclairer sur l'adéquation des risques couverts à sa situation personnelle. [décision fictive, données de test]",
+   "themes": [
+    "Contrat de prêt",
+    "Assurance emprunteur"
+   ],
+   "contested": {
+    "date": "2025-11-28",
+    "title": "Cour d'appel d'Aix-en-Provence, 28/11/2025"
+   },
+   "text": "TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF "
+  },
+  {
+   "id": "mock-20261130-002",
+   "source": "dila",
+   "jurisdiction": "cc",
+   "chamber": "civ1",
+   "number": "26-11.946",
+   "numbers": [
+    "26-11.946"
+   ],
+   "ecli": "ECLI:FR:CCASS:2026:C1MOCK0002",
+   "formation": "fp",
+   "publication": [
+    "b"
+   ],
+   "decision_date": "2026-11-30",
+   "update_date": "2026-11-30",
+   "type": "arret",
+   "solution": "rejet",
+   "summary": "Contrat de prêt - Assurance emprunteur - Le banquier qui propose à son client d'adhérer à une assurance de groupe doit l'éclairer sur l'adéquation des risques couverts à sa situation personnelle. [décision fictive, données de test]",
+   "themes": [
+    "Contrat de prêt",
+    "Assurance emprunteur"
+   ],
+   "contested": {
+    "date": "2025-07-23",
+    "title": "Cour d'appel de Bordeaux, 23/07/2025"
+   },
+   "text": "TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF "
+  },
+  {
+   "id": "mock-20261130-003",
+   "source": "dila",
+   "jurisdiction": "cc",
+   "chamber": "civ2",
+   "number": "26-13.252",
+   "numbers": [
+    "26-13.252"
+   ],
+   "ecli": "ECLI:FR:CCASS:2026:C2MOCK0003",
+   "formation": "fs",
+   "publication": [
+    "b"
+   ],
+   "decision_date": "2026-11-30",
+   "update_date": "2026-11-30",
+   "type": "arret",
+   "solution": "cassation",
+   "summary": "Fonds de garantie - Indemnisation des victimes - Le Fonds de garantie des assurances obligatoires n'intervient qu'à titre subsidiaire, lorsque le responsable est inconnu ou n'est pas assuré. [décision fictive, données de test]",
+   "themes": [
+    "Fonds de garantie",
+    "Indemnisation des victimes"
+   ],
+   "contested": {
+    "date": "2024-11-06",
+    "title": "Cour d'appel de Paris, 06/11/2024"
+   },
+   "text": "TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF "
+  },
+  {
+   "id": "mock-20261130-004",
+   "source": "dila",
+   "jurisdiction": "cc",
+   "chamber": "civ2",
+   "number": "26-16.997",
+   "numbers": [
+    "26-16.997"
+   ],
+   "ecli": "ECLI:FR:CCASS:2026:C2MOCK0004",
+   "formation": "fs",
+   "publication": [
+    "n"
+   ],
+   "decision_date": "2026-11-30",
+   "update_date": "2026-11-30",
+   "type": "arret",
+   "solution": "cassation",
+   "summary": "Assurance de responsabilité - Action directe - L'action directe de la victime contre l'assureur du responsable se prescrit par le même délai que son action contre le responsable et peut être exercée tant que l'assureur reste exposé. [décision fictive, données de test]",
+   "themes": [
+    "Assurance de responsabilité",
+    "Action directe"
+   ],
+   "contested": {
+    "date": "2025-12-01",
+    "title": "Cour d'appel de Bordeaux, 01/12/2025"
+   },
+   "text": "TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF "
+  },
+  {
+   "id": "mock-20261130-005",
+   "source": "dila",
+   "jurisdiction": "cc",
+   "chamber": "civ1",
+   "number": "26-10.517",
+   "numbers": [
+    "26-10.517"
+   ],
+   "ecli": "ECLI:FR:CCASS:2026:C1MOCK0005",
+   "formation": "fs",
+   "publication": [
+    "n"
+   ],
+   "decision_date": "2026-11-30",
+   "update_date": "2026-11-30",
+   "type": "arret",
+   "solution": "rejet",
+   "summary": "Contrat de prêt - Assurance emprunteur - Le banquier qui propose à son client d'adhérer à une assurance de groupe doit l'éclairer sur l'adéquation des risques couverts à sa situation personnelle. [décision fictive, données de test]",
+   "themes": [
+    "Contrat de prêt",
+    "Assurance emprunteur"
+   ],
+   "contested": {
+    "date": "2025-08-02",
+    "title": "Cour d'appel d'Aix-en-Provence, 02/08/2025"
+   },
+   "text": "TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF "
+  },
+  {
+   "id": "mock-20261130-006",
+   "source": "dila",
+   "jurisdiction": "cc",
+   "chamber": "civ1",
+   "number": "26-16.211",
+   "numbers": [
+    "26-16.211"
+   ],
+   "ecli": "ECLI:FR:CCASS:2026:C1MOCK0006",
+   "formation": "f",
+   "publication": [
+    "n"
+   ],
+   "decision_date": "2026-11-30",
+   "update_date": "2026-11-30",
+   "type": "arret",
+   "solution": "rejet",
+   "summary": "Clauses abusives - Contrat de consommation - Le juge est tenu d'examiner d'office le caractère abusif d'une clause dès qu'il dispose des éléments de droit et de fait nécessaires à cet effet. [décision fictive, données de test]",
+   "themes": [
+    "Clauses abusives",
+    "Contrat de consommation"
+   ],
+   "contested": {
+    "date": "2025-02-10",
+    "title": "Cour d'appel de Paris, 10/02/2025"
+   },
+   "text": "TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF "
+  },
+  {
+   "id": "mock-20261130-007",
+   "source": "dila",
+   "jurisdiction": "cc",
+   "chamber": "civ1",
+   "number": "26-22.920",
+   "numbers": [
+    "26-22.920"
+   ],
+   "ecli": "ECLI:FR:CCASS:2026:C1MOCK0007",
+   "formation": "f",
+   "publication": [
+    "n"
+   ],
+   "decision_date": "2026-11-30",
+   "update_date": "2026-11-30",
+   "type": "arret",
+   "solution": "rejet",
+   "summary": "Responsabilité contractuelle - Force majeure - L'événement présentant un caractère imprévisible lors de la conclusion du contrat et irrésistible lors de son exécution est constitutif d'un cas de force majeure. [décision fictive, données de test]",
+   "themes": [
+    "Responsabilité contractuelle",
+    "Force majeure"
+   ],
+   "contested": {
+    "date": "2024-11-15",
+    "title": "Cour d'appel d'Aix-en-Provence, 15/11/2024"
+   },
+   "text": "TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF "
+  },
+  {
+   "id": "mock-20261130-008",
+   "source": "dila",
+   "jurisdiction": "cc",
+   "chamber": "civ1",
+   "number": "26-20.184",
+   "numbers": [
+    "26-20.184"
+   ],
+   "ecli": "ECLI:FR:CCASS:2026:C1MOCK0008",
+   "formation": "fp",
+   "publication": [
+    "n"
+   ],
+   "decision_date": "2026-11-30",
+   "update_date": "2026-11-30",
+   "type": "arret",
+   "solution": "irrecevabilite",
+   "summary": "Clauses abusives - Contrat de consommation - Le juge est tenu d'examiner d'office le caractère abusif d'une clause dès qu'il dispose des éléments de droit et de fait nécessaires à cet effet. [décision fictive, données de test]",
+   "themes": [
+    "Clauses abusives",
+    "Contrat de consommation"
+   ],
+   "contested": {
+    "date": "2024-06-22",
+    "title": "Cour d'appel de Lyon, 22/06/2024"
+   },
+   "text": "TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF "
+  },
+  {
+   "id": "mock-20261130-009",
+   "source": "dila",
+   "jurisdiction": "cc",
+   "chamber": "civ2",
+   "number": "26-14.339",
+   "numbers": [
+    "26-14.339"
+   ],
+   "ecli": "ECLI:FR:CCASS:2026:C2MOCK0009",
+   "formation": "f",
+   "publication": [
+    "n"
+   ],
+   "decision_date": "2026-11-30",
+   "update_date": "2026-11-30",
+   "type": "arret",
+   "solution": "rejet",
+   "summary": "Assurance multirisque habitation - Exclusion de garantie - Une clause d'exclusion n'est formelle et limitée que si elle permet à l'assuré de connaître exactement l'étendue de la garantie ; à défaut, elle doit être réputée non écrite. [décision fictive, données de test]",
+   "themes": [
+    "Assurance multirisque habitation",
+    "Exclusion de garantie"
+   ],
+   "contested": {
+    "date": "2024-08-16",
+    "title": "Cour d'appel de Poitiers, 16/08/2024"
+   },
+   "text": "TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF "
+  },
+  {
+   "id": "mock-20261130-010",
+   "source": "dila",
+   "jurisdiction": "cc",
+   "chamber": "civ2",
+   "number": "26-18.571",
+   "numbers": [
+    "26-18.571"
+   ],
+   "ecli": "ECLI:FR:CCASS:2026:C2MOCK0010",
+   "formation": "fs",
+   "publication": [
+    "n"
+   ],
+   "decision_date": "2026-11-30",
+   "update_date": "2026-11-30",
+   "type": "arret",
+   "solution": "cassation",
+   "summary": "Accident de la circulation - Implication du véhicule - Est impliqué au sens de l'article 1er de la loi du 5 juillet 1985 tout véhicule terrestre à moteur qui est intervenu, à quelque titre que ce soit, dans la survenance de l'accident. [décision fictive, données de test]",
+   "themes": [
+    "Accident de la circulation",
+    "Implication du véhicule"
+   ],
+   "contested": {
+    "date": "2025-04-12",
+    "title": "Cour d'appel d'Aix-en-Provence, 12/04/2025"
+   },
+   "text": "TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF "
+  },
+  {
+   "id": "mock-20261130-011",
+   "source": "dila",
+   "jurisdiction": "cc",
+   "chamber": "civ2",
+   "number": "26-19.552",
+   "numbers": [
+    "26-19.552"
+   ],
+   "ecli": "ECLI:FR:CCASS:2026:C2MOCK0011",
+   "formation": "fs",
+   "publication": [
+    "n"
+   ],
+   "decision_date": "2026-11-30",
+   "update_date": "2026-11-30",
+   "type": "arret",
+   "solution": "rejet",
+   "summary": "Assurance de responsabilité - Action directe - L'action directe de la victime contre l'assureur du responsable se prescrit par le même délai que son action contre le responsable et peut être exercée tant que l'assureur reste exposé. [décision fictive, données de test]",
+   "themes": [
+    "Assurance de responsabilité",
+    "Action directe"
+   ],
+   "contested": {
+    "date": "2025-08-21",
+    "title": "Cour d'appel de Poitiers, 21/08/2025"
+   },
+   "text": "TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF "
+  },
+  {
+   "id": "mock-20261130-012",
+   "source": "dila",
+   "jurisdiction": "cc",
+   "chamber": "civ2",
+   "number": "26-13.101",
+   "numbers": [
+    "26-13.101"
+   ],
+   "ecli": "ECLI:FR:CCASS:2026:C2MOCK0012",
+   "formation": "fp",
+   "publication": [
+    "n"
+   ],
+   "decision_date": "2026-11-30",
+   "update_date": "2026-11-30",
+   "type": "arret",
+   "solution": "cassation",
+   "summary": "Accident de la circulation - Implication du véhicule - Est impliqué au sens de l'article 1er de la loi du 5 juillet 1985 tout véhicule terrestre à moteur qui est intervenu, à quelque titre que ce soit, dans la survenance de l'accident. [décision fictive, données de test]",
+   "themes": [
+    "Accident de la circulation",
+    "Implication du véhicule"
+   ],
+   "contested": {
+    "date": "2025-07-16",
+    "title": "Cour d'appel de Poitiers, 16/07/2025"
+   },
+   "text": "TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF TEXTE INTÉGRAL FICTIF "
+  }
+ ]
+}

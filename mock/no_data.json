@@ -1,0 +1,1 @@
+{"batch": 0, "batch_size": 1000, "took": 49, "query": {"jurisdiction": ["cc"], "chamber": ["civ1", "civ2"], "date_start": "2026-12-06", "date_end": "2026-12-06", "date_type": "creation"}, "total": 0, "previous_batch": null, "next_batch": null, "results": []}
