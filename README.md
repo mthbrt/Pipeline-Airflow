@@ -1,8 +1,6 @@
 # Pipeline-Airflow : veille jurisprudentielle quotidienne
 
 Mini-projet de l'UE12 « Qualité, intégrité et disponibilité des données ».
-Cette version n'utilise que les outils vus en cours : requests (TD1), pandas, SQLAlchemy,
-SQLite, logging et pytest (TD2), Airflow (TD3).
 
 ## Le besoin
 
@@ -18,15 +16,15 @@ de la veille de la Cour de cassation, pour la **1re chambre civile** (contrats) 
     (branche)   └─► alerte_api_down ─► send_mail_degrade
 ```
 
-| Tâche | Ce qu'elle fait | Cours |
-|---|---|---|
-| `check_api` | Vérifie que l'API répond. Si elle ne répond pas, Airflow réessaie 3 fois avec un délai croissant, puis passe à la branche dégradée | TD3 Branching, retries ; slide 56 |
-| `extract` | Jeton OAuth2, appel de `/export` pour le jour `{{ ds }}`, sans le texte intégral. Copie brute dans `staging/` avec son empreinte SHA-256. Compare le total annoncé et le nombre reçu | TD1 ; slides 15, 39, 48 |
-| `transform` | JSON imbriqué vers DataFrame avec `.get()`, dates normalisées, lignes invalides en quarantaine (`logs/quarantine.log`), doublons retirés | TD2 4.2 ; slides 16, 41 |
-| `load` | Upsert dans SQLite (`id` en clé primaire), requête paramétrée, dans une transaction. Log `BILAN` : extraites, insérées, doublons évités | TD2 3.1 ; slides 5, 39 |
-| `build_excel` | Excel de 3 onglets avec les 5 KPI | TD2 `to_excel` |
-| `send_mail` | EmailOperator avec l'Excel en pièce jointe | TD3 3.4.3 |
-| `alerte_api_down` | Journalise, passe le run en DÉGRADÉ, renvoie le dernier Excel valide avec « DONNÉES NON À JOUR » | slide 56 |
+| Tâche | Ce qu'elle fait | 
+|---|---|
+| `check_api` | Vérifie que l'API répond. Si elle ne répond pas, Airflow réessaie 3 fois avec un délai croissant, puis passe à la branche dégradée | 
+| `extract` | Jeton OAuth2, appel de `/export` pour le jour `{{ ds }}`, sans le texte intégral. Copie brute dans `staging/` avec son empreinte SHA-256. Compare le total annoncé et le nombre reçu | 
+| `transform` | JSON imbriqué vers DataFrame avec `.get()`, dates normalisées, lignes invalides en quarantaine (`logs/quarantine.log`), doublons retirés | 
+| `load` | Upsert dans SQLite (`id` en clé primaire), requête paramétrée, dans une transaction. Log `BILAN` : extraites, insérées, doublons évités | 
+| `build_excel` | Excel de 3 onglets avec les 5 KPI | 
+| `send_mail` | EmailOperator avec l'Excel en pièce jointe | 
+| `alerte_api_down` | Journalise, passe le run en DÉGRADÉ, renvoie le dernier Excel valide avec « DONNÉES NON À JOUR » | 
 
 En cas d'échec d'une tâche : `email_on_failure` et statut **KO** dans la table `runs`.
 
