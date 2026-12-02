@@ -36,8 +36,7 @@ En cas d'échec d'une tâche : `email_on_failure` et statut **KO** dans la table
 | **Décisions du jour** | Une ligne par décision, celles publiées au Bulletin en premier |
 | **Rapport du run** | KPI 4 : complétude = chargées ÷ annoncées par l'API. KPI 5 : statut (OK, DÉGRADÉ, KO), tentatives d'appel à l'API, durée. Historique des 10 derniers runs |
 
-## Installation (comme au TD3)
-
+## Installation 
 ```bash
 pip install uv
 uv venv --python 3.12 .venv
@@ -72,7 +71,7 @@ Toutes les commandes se lancent dans le dossier du projet, après `source .env`.
 | 6 | Données incomplètes | `airflow dags test veille_juri 2026-12-10` | L'API annonce 12 décisions et en renvoie 9 : warning `CONTRÔLE extract`, complétude 75 % |
 | 7 | **Fuite** : secret commité | voir ci-dessous | Commit refusé par gitleaks |
 
-Démonstration gitleaks (slide 48) :
+Démonstration gitleaks :
 
 ```bash
 pre-commit install
@@ -84,7 +83,7 @@ rm fuite.txt && git reset fuite.txt
 Pour suivre le pipeline : `logs/pipeline.log`, `logs/quarantine.log`, et la table `runs`
 de `data_warehouse.sqlite`.
 
-## Sécurité (slide 48)
+## Sécurité
 
 - **Secrets hors du code** : identifiants PISTE et mot de passe SEL dans le `.env` (dans le
   `.gitignore`). Le dépôt ne contient que `.env.example`. gitleaks en pre-commit.
@@ -94,7 +93,7 @@ de `data_warehouse.sqlite`.
 - **Minimisation** : le texte intégral des décisions n'est pas conservé.
 - **Intégrité** : empreinte SHA-256 de la copie de staging et de l'Excel.
 
-## Tests (TD2 partie 6)
+## Tests
 
 ```bash
 pytest
