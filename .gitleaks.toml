@@ -1,0 +1,24 @@
+# Configuration gitleaks : règles par défaut + une règle dédiée aux identifiants PISTE.
+title = "veille_juri"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "piste-client-secret"
+description = "Secret OAuth2 PISTE écrit en clair"
+regex = '''(?i)(piste_client_secret|client_secret)\s*[:=]\s*['"]?([A-Za-z0-9\-_]{16,})'''
+secretGroup = 2
+keywords = ["client_secret"]
+
+[[rules]]
+id = "smtp-password"
+description = "Mot de passe SMTP (compte SEL) écrit en clair"
+# La valeur ne doit pas commencer par $ (référence à une variable, pas un secret).
+regex = '''(?i)(smtp_password|mot_de_passe_sel)\s*[:=]\s*['"]?([^\s'"$][^\s'"]{5,})'''
+secretGroup = 2
+keywords = ["smtp_password", "mot_de_passe_sel"]
+
+[allowlist]
+description = "Modèle sans valeurs réelles"
+paths = ['''\.env\.example$''']
