@@ -1,5 +1,4 @@
-# Installation : pre-commit install   (dans un dépôt git)
-# gitleaks bloque tout commit contenant un secret (slide 48 « scan des dépôts »).
+# Scan des dépôts avec gitleaks (slide 48). Installation : pre-commit install
 repos:
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.1
