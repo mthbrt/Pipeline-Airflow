@@ -7,6 +7,5 @@ requests
 pandas
 SQLAlchemy
 openpyxl
-python-dotenv
 pytest
 pre-commit
