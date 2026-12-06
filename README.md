@@ -16,17 +16,18 @@ de la veille de la Cour de cassation, pour la **1re chambre civile** (contrats) 
     (branche)   └─► alerte_api_down ─► send_mail_degrade
 ```
 
-| Tâche | Ce qu'elle fait | 
+| Tâche | Ce qu'elle fait |
 |---|---|
-| `check_api` | Vérifie que l'API répond. Si elle ne répond pas, Airflow réessaie 3 fois avec un délai croissant, puis passe à la branche dégradée | 
-| `extract` | Jeton OAuth2, appel de `/export` pour le jour `{{ ds }}`, sans le texte intégral. Copie brute dans `staging/` avec son empreinte SHA-256. Compare le total annoncé et le nombre reçu | 
-| `transform` | JSON imbriqué vers DataFrame avec `.get()`, dates normalisées, lignes invalides en quarantaine (`logs/quarantine.log`), doublons retirés | 
-| `load` | Upsert dans SQLite (`id` en clé primaire), requête paramétrée, dans une transaction. Log `BILAN` : extraites, insérées, doublons évités | 
-| `build_excel` | Excel de 3 onglets avec les 5 KPI | 
-| `send_mail` | EmailOperator avec l'Excel en pièce jointe | 
-| `alerte_api_down` | Journalise, passe le run en DÉGRADÉ, renvoie le dernier Excel valide avec « DONNÉES NON À JOUR » | 
+| `check_api` | Vérifie que l'API répond : jusqu'à 4 essais avec un délai croissant (10 s, 20 s, 40 s). Si elle ne répond toujours pas, passe à la branche dégradée au lieu de planter |
+| `extract` | Jeton OAuth2, appel de `/export` pour le jour `{{ ds }}`, sans le texte intégral. Copie brute dans `staging/` avec son empreinte SHA-256. Compare le total annoncé et le nombre reçu |
+| `transform` | JSON imbriqué vers DataFrame avec `.get()`, dates normalisées, lignes invalides en quarantaine (`logs/quarantine.log`), doublons retirés |
+| `load` | N'insère que les décisions dont l'`id` n'est pas déjà en base (`id` en clé primaire), dans une transaction. Log `BILAN` : extraites, insérées, doublons évités |
+| `build_excel` | Excel de 3 onglets avec les 5 KPI |
+| `send_mail` | EmailOperator avec l'Excel en pièce jointe |
+| `alerte_api_down` | Journalise, passe le run en DÉGRADÉ, renvoie le dernier Excel valide avec « DONNÉES NON À JOUR » |
 
-En cas d'échec d'une tâche : `email_on_failure` et statut **KO** dans la table `runs`.
+Si une tâche plante, Airflow la relance 2 fois (`retries`). Si elle échoue encore : `email_on_failure`
+et statut **KO** dans la table `runs`.
 
 ## L'Excel envoyé (3 onglets, 5 KPI)
 
@@ -63,11 +64,11 @@ Toutes les commandes se lancent dans le dossier du projet, après `source .env`.
 
 | # | Scénario | Commande | Résultat attendu |
 |---|---|---|---|
-| 1 | Run normal | `airflow dags test veille_juri 2026-12-08` | 17 décisions reçues, 2 en quarantaine (date invalide, chambre sociale), 1 doublon retiré, 14 chargées. Excel dans `output/` |
+| 1 | Run normal (partir d'une base vide : `rm -f data_warehouse.sqlite`) | `airflow dags test veille_juri 2026-12-08` | 17 décisions reçues, 2 en quarantaine (date invalide, chambre sociale), 1 doublon retiré, 14 chargées. Excel dans `output/` |
 | 2 | **Risque 1, Ventes doubles** : relance | Relancer la même commande | Log `BILAN ... insérées=0 \| doublons évités=14 \| lignes en base 14 -> 14` |
-| 3 | **Risque 1** : ce qu'on évite | `python demo_ventes_doubles.py` | Notre load : 14 puis 14 lignes. `to_sql(if_exists="append")` : 14 puis **28** lignes |
+| 3 | **Risque 1** : ce qu'on évite | `python demo_ventes_doubles.py` | Notre load : 14 puis 14 lignes. `to_sql(if_exists="append")` seul : 14 puis **28** lignes |
 | 4 | Rejouer sans rappeler l'API | `airflow tasks test veille_juri transform 2026-12-08` | `transform` relit la copie de `staging/` |
-| 5 | **Risque 2, Météo capricieuse** : API en panne | `SIMULER_PANNE=1 airflow dags test veille_juri 2026-12-09` (en `MODE=piste` : couper le Wi-Fi) | `check_api` échoue 4 fois avec un délai croissant (environ 2 min au total), puis `alerte_api_down` : mail « DONNÉES NON À JOUR » avec le dernier Excel, statut DÉGRADÉ |
+| 5 | **Risque 2, Météo capricieuse** : API en panne | `SIMULER_PANNE=1 airflow dags test veille_juri 2026-12-09` (en `MODE=piste` : couper le Wi-Fi) | 4 essais de `check_api` avec un délai croissant (10 s, 20 s, 40 s, environ 70 s au total), puis `alerte_api_down` : mail « DONNÉES NON À JOUR » avec le dernier Excel, statut DÉGRADÉ. **Faire le scénario 1 avant** : il faut un Excel précédent à renvoyer |
 | 6 | Données incomplètes | `airflow dags test veille_juri 2026-12-10` | L'API annonce 12 décisions et en renvoie 9 : warning `CONTRÔLE extract`, complétude 75 % |
 | 7 | **Fuite** : secret commité | voir ci-dessous | Commit refusé par gitleaks |
 

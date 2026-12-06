@@ -1,16 +1,15 @@
-"""Fonctions du pipeline de veille jurisprudentielle.
+"""Fonctions du pipeline de veille jurisprudentielle, appelées par veille_juri_dag.py.
 
-Comme au TD3 (« Créer un répertoire utils... »), ce fichier regroupe les fonctions
-appelées par le DAG. Chaque fonction indique la partie du cours dont elle vient.
-
-Les tâches Airflow ne partagent pas d'informations entre elles (TD3 3.4) : elles
-communiquent par des fichiers (staging/) et par la base SQLite.
+Comme au TD3, ce fichier est rangé dans un dossier utils. Les tâches Airflow ne
+partagent pas d'informations entre elles : elles communiquent par des fichiers
+(dossier staging/) et par la base SQLite data_warehouse.sqlite.
 """
 import hashlib
 import json
 import logging
 import os
 import shutil
+import time
 from datetime import datetime
 
 import pandas as pd
@@ -26,36 +25,36 @@ OUTPUT = os.path.join(DOSSIER, "output")      # fichiers Excel envoyés
 LOGS = os.path.join(DOSSIER, "logs")
 DERNIER_EXCEL = os.path.join(OUTPUT, "derniere_veille.xlsx")
 for dossier in (STAGING, OUTPUT, LOGS):
-    os.makedirs(dossier, exist_ok=True)        # TD2 2.3.1 : créer le dossier avec os
+    os.makedirs(dossier, exist_ok=True)
 
-# Secrets et réglages : variables d'environnement, jamais dans le code (slide 48).
+# Réglages et secrets : variables d'environnement (fichier .env), jamais dans le code.
 MODE = os.environ.get("MODE", "mock")          # mock = fichiers de data/ ; piste = vraie API
 URL_API = "https://sandbox-api.piste.gouv.fr/cassation/judilibre/v1.0"
 URL_JETON = "https://sandbox-oauth.piste.gouv.fr/api/oauth/token"
+NB_ESSAIS = 4                                  # appels à l'API avant de passer en mode dégradé
 
 CHAMBRES = {"civ1": "1re chambre civile", "civ2": "2e chambre civile"}
 COLONNES = ["id", "date_decision", "chambre", "numero", "solution", "bulletin",
             "sommaire", "themes", "decision_attaquee", "url", "date_export"]
 
-# TD2 3.1 : un engine SQLAlchemy vers la base SQLite data_warehouse.sqlite
 engine = create_engine(f"sqlite:///{os.path.join(DOSSIER, 'data_warehouse.sqlite')}")
 
 
 # --------------------------------------------------------------------- Logging
 def creer_logger(nom, fichier):
-    """TD2 partie 5. Sous Airflow, logging.basicConfig est déjà pris par Airflow :
-    on ajoute donc nous-mêmes un fichier de logs à notre logger."""
+    """Logger qui écrit dans logs/<fichier>.
+    Sous Airflow, logging.basicConfig ne marche pas (Airflow a déjà configuré les logs)."""
     logger = logging.getLogger(nom)
     if not logger.handlers:
-        fichier_log = logging.FileHandler(os.path.join(LOGS, fichier), encoding="utf-8")
-        fichier_log.setFormatter(logging.Formatter("%(asctime)s %(levelname)s : %(message)s"))
-        logger.addHandler(fichier_log)
+        handler = logging.FileHandler(os.path.join(LOGS, fichier), encoding="utf-8")
+        handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s : %(message)s"))
+        logger.addHandler(handler)
         logger.setLevel(logging.INFO)
     return logger
 
 
 log = creer_logger("veille_juri", "pipeline.log")
-log_quarantaine = creer_logger("quarantaine", "quarantine.log")   # slide 41
+log_quarantaine = creer_logger("quarantaine", "quarantine.log")
 
 
 def maintenant():
@@ -63,13 +62,13 @@ def maintenant():
 
 
 def sha256(chemin):
-    """Empreinte SHA-256 d'un fichier (slides 5 et 48)."""
+    """Empreinte SHA-256 d'un fichier : prouve qu'il n'a pas été modifié."""
     with open(chemin, "rb") as f:
         return hashlib.sha256(f.read()).hexdigest()
 
 
 # ---------------------------------------------------------------- Base SQLite
-# Contraintes (slide 5) : clé primaire sur l'id, CHECK sur la chambre et le statut.
+# Contraintes : clé primaire sur l'id, CHECK sur la chambre et le statut.
 TABLE_DECISIONS = """
 CREATE TABLE IF NOT EXISTS decisions (
     id TEXT PRIMARY KEY,
@@ -78,7 +77,7 @@ CREATE TABLE IF NOT EXISTS decisions (
     numero TEXT, solution TEXT, bulletin INTEGER, sommaire TEXT, themes TEXT,
     decision_attaquee TEXT, url TEXT, date_export TEXT NOT NULL
 )"""
-# Un run par jour de données : sert aux KPI 4 et 5 et à l'historique (slide 45).
+# Une ligne par jour de données : sert aux KPI 4 et 5 et à l'historique des runs.
 TABLE_RUNS = """
 CREATE TABLE IF NOT EXISTS runs (
     date_donnees TEXT PRIMARY KEY,
@@ -86,59 +85,39 @@ CREATE TABLE IF NOT EXISTS runs (
     tentatives_api INTEGER, total_api INTEGER, extraites INTEGER, quarantaine INTEGER,
     doublons_lot INTEGER, inserees INTEGER, doublons_evites INTEGER, debut TEXT, fin TEXT
 )"""
-# Idempotence (slide 39) : si l'id existe déjà, on met à jour au lieu d'insérer.
-# Requête paramétrée (slide 48) : les valeurs passent par :nom, jamais dans le texte SQL.
-UPSERT = (
-    f"INSERT INTO decisions ({', '.join(COLONNES)}) "
-    f"VALUES ({', '.join(':' + c for c in COLONNES)}) "
-    f"ON CONFLICT(id) DO UPDATE SET "
-    + ", ".join(f"{c} = excluded.{c}" for c in COLONNES if c != "id")
-)
+
+
+def executer_sql(requete, **valeurs):
+    """Requête paramétrée (les valeurs passent par :nom, jamais dans le texte SQL),
+    dans une transaction : tout est écrit, ou rien."""
+    with engine.begin() as conn:
+        conn.execute(text(requete), valeurs)
+
+
+def lire_sql(requete, **valeurs):
+    with engine.connect() as conn:
+        return pd.read_sql_query(text(requete), conn, params=valeurs)
 
 
 def creer_tables():
-    with engine.begin() as conn:
-        conn.execute(text(TABLE_DECISIONS))
-        conn.execute(text(TABLE_RUNS))
-
-
-def enregistrer_run(ds, **valeurs):
-    """Crée ou met à jour la ligne du run (les noms de colonnes viennent du code, pas de l'utilisateur)."""
-    creer_tables()
-    colonnes = ", ".join(valeurs)
-    parametres = ", ".join(f":{c}" for c in valeurs)
-    mise_a_jour = ", ".join(f"{c} = excluded.{c}" for c in valeurs)
-    with engine.begin() as conn:
-        conn.execute(text(f"INSERT INTO runs (date_donnees, {colonnes}) VALUES (:ds, {parametres}) "
-                          f"ON CONFLICT(date_donnees) DO UPDATE SET {mise_a_jour}"),
-                     {"ds": ds, **valeurs})
+    executer_sql(TABLE_DECISIONS)
+    executer_sql(TABLE_RUNS)
 
 
 # ------------------------------------------------------------ API (TD1)
-def obtenir_jeton():
-    """TD1 7.1 : authentification OAuth2 (client credentials) sur PISTE."""
-    reponse = requests.post(URL_JETON, timeout=30, data={
+def appeler_api(route, params=None):
+    """Jeton OAuth2 sur PISTE, puis appel GET avec le jeton Bearer dans le headers.
+    Le jeton n'est jamais écrit dans les logs."""
+    jeton = requests.post(URL_JETON, timeout=30, data={
         "grant_type": "client_credentials",
         "client_id": os.environ["PISTE_CLIENT_ID"],
         "client_secret": os.environ["PISTE_CLIENT_SECRET"],
         "scope": "openid",
     })
+    jeton.raise_for_status()
+    entetes = {"Authorization": f"Bearer {jeton.json()['access_token']}", "accept": "application/json"}
+    reponse = requests.get(URL_API + route, params=params, headers=entetes, timeout=30)
     reponse.raise_for_status()
-    return reponse.json()["access_token"]      # le jeton n'est jamais écrit dans les logs
-
-
-def appeler_api(route, params=None):
-    """TD1 parties 3, 5 et 6 : jeton Bearer dans le headers, timeout, raise_for_status, try/except."""
-    entetes = {"Authorization": f"Bearer {obtenir_jeton()}", "accept": "application/json"}
-    try:
-        reponse = requests.get(URL_API + route, params=params, headers=entetes, timeout=30)
-        reponse.raise_for_status()
-    except HTTPError as err:
-        log.error(f"API {route} | erreur HTTP {err.response.status_code}")
-        raise
-    except (ConnectionError, Timeout) as err:
-        log.error(f"API {route} | serveur injoignable ({type(err).__name__})")
-        raise
     return reponse.json()
 
 
@@ -148,54 +127,53 @@ def api_disponible():
     try:
         appeler_api("/healthcheck")
         return True
-    except (HTTPError, ConnectionError, Timeout):
+    except (HTTPError, ConnectionError, Timeout) as err:
+        log.warning(f"API injoignable ({type(err).__name__})")
         return False
 
 
 # ------------------------------------------------------------ Tâches du DAG
-def check_api(ds, ti):
-    """Branchement (TD3 3.7) avec retries (cas « Météo capricieuse », slide 56).
+def check_api(ds):
+    """Branchement (TD3 3.7), cas « Météo capricieuse ».
+    Jusqu'à 4 essais avec un délai croissant (10 s, 20 s, 40 s). Si l'API ne répond
+    toujours pas, on prend la branche dégradée : le pipeline fonctionne quand même."""
+    creer_tables()
+    executer_sql("DELETE FROM runs WHERE date_donnees = :ds", ds=ds)
+    executer_sql("INSERT INTO runs (date_donnees, statut, debut) VALUES (:ds, 'EN COURS', :debut)",
+                 ds=ds, debut=maintenant())
 
-    Tant qu'il reste des essais, on lève une erreur : Airflow réessaie plus tard,
-    avec un délai croissant. Au dernier essai, on choisit la branche dégradée
-    pour que le pipeline fonctionne quand même.
-    """
-    if ti.try_number == 1:
-        creer_tables()
-        with engine.begin() as conn:
-            conn.execute(text("DELETE FROM runs WHERE date_donnees = :ds"), {"ds": ds})
-        enregistrer_run(ds, statut="EN COURS", debut=maintenant())
-    enregistrer_run(ds, tentatives_api=ti.try_number)
+    for essai in range(1, NB_ESSAIS + 1):
+        executer_sql("UPDATE runs SET tentatives_api = :essai WHERE date_donnees = :ds", essai=essai, ds=ds)
+        if api_disponible():
+            log.info(f"CHECK_API {ds} | API disponible (essai {essai})")
+            return "extract"
+        if essai < NB_ESSAIS:
+            attente = 10 * 2 ** (essai - 1)            # 10 s, puis 20 s, puis 40 s
+            log.warning(f"CHECK_API {ds} | API indisponible (essai {essai}), nouvel essai dans {attente} s")
+            time.sleep(attente)
 
-    if api_disponible():
-        log.info(f"CHECK_API {ds} | API disponible (tentative {ti.try_number})")
-        return "extract"
-    if ti.try_number <= ti.max_tries:
-        log.warning(f"CHECK_API {ds} | API indisponible (tentative {ti.try_number}), Airflow va réessayer")
-        raise Exception("API indisponible")
-    log.error(f"CHECK_API {ds} | API toujours indisponible après {ti.try_number} tentatives : mode dégradé")
+    log.error(f"CHECK_API {ds} | API toujours indisponible après {NB_ESSAIS} essais : mode dégradé")
     return "alerte_api_down"
 
 
 def extract(ds):
-    """E de ETL. Extraction incrémentale (un jour) et zone de staging (slide 15)."""
+    """E de ETL : les décisions d'un seul jour (extraction incrémentale), copiées dans staging/."""
     if MODE == "mock":
-        try:
-            with open(os.path.join(DATA, f"export_{ds}.json"), encoding="utf-8") as f:
-                reponse = json.load(f)
-        except FileNotFoundError:                       # TD2 5.0.1 : FileNotFoundError
+        chemin_mock = os.path.join(DATA, f"export_{ds}.json")
+        if not os.path.exists(chemin_mock):
             log.warning(f"EXTRACT {ds} | pas de fichier data/export_{ds}.json : aucune décision")
-            with open(os.path.join(DATA, "no_data.json"), encoding="utf-8") as f:
-                reponse = json.load(f)
+            chemin_mock = os.path.join(DATA, "no_data.json")
+        with open(chemin_mock, encoding="utf-8") as f:
+            reponse = json.load(f)
     else:
         reponse = appeler_api("/export", params={
             "jurisdiction": "cc", "chamber": list(CHAMBRES), "date_type": "creation",
             "date_start": ds, "date_end": ds, "batch_size": 1000})
 
     decisions = reponse.get("results", [])
-    for decision in decisions:                          # minimisation (slide 48) :
+    for decision in decisions:                  # minimisation : pas de texte intégral
         for cle in ("text", "zones", "highlights", "files"):
-            decision.pop(cle, None)                     # pas de texte intégral
+            decision.pop(cle, None)
 
     chemin = os.path.join(STAGING, f"{ds}.json")
     with open(chemin, "w", encoding="utf-8") as f:
@@ -203,9 +181,10 @@ def extract(ds):
 
     total = reponse.get("total", len(decisions))
     log.info(f"EXTRACT {ds} | annoncées par l'API={total} | reçues={len(decisions)} | sha256={sha256(chemin)}")
-    if total != len(decisions):                         # contrôle après l'étape (slide 39)
+    if total != len(decisions):                 # contrôle après l'étape
         log.warning(f"CONTRÔLE extract {ds} | l'API annonçait {total} décisions, {len(decisions)} reçues")
-    enregistrer_run(ds, total_api=total, extraites=len(decisions))
+    executer_sql("UPDATE runs SET total_api = :total, extraites = :recues WHERE date_donnees = :ds",
+                 total=total, recues=len(decisions), ds=ds)
 
 
 def lien(identifiant):
@@ -225,7 +204,7 @@ def aplatir(reponse, ds):
             d.get("chamber"),
             d.get("number", ""),
             d.get("solution", ""),
-            "b" in (d.get("publication") or []),        # publiée au Bulletin = à lire en priorité
+            "b" in (d.get("publication") or []),    # publiée au Bulletin = à lire en priorité
             d.get("summary", ""),
             ", ".join(d.get("themes") or []),
             (d.get("contested") or {}).get("title", ""),
@@ -236,7 +215,7 @@ def aplatir(reponse, ds):
 
 
 def normaliser_date(valeur):
-    """Normalisation des dates (slide 16) : AAAA-MM-JJ ou JJ/MM/AAAA -> AAAA-MM-JJ, None si invalide."""
+    """AAAA-MM-JJ ou JJ/MM/AAAA -> AAAA-MM-JJ. None si la date est invalide."""
     for format_date in ("%Y-%m-%d", "%d/%m/%Y"):
         try:
             return datetime.strptime(str(valeur)[:10], format_date).strftime("%Y-%m-%d")
@@ -245,23 +224,31 @@ def normaliser_date(valeur):
     return None
 
 
+def raison_rejet(ligne):
+    """Règles de validité d'une décision. Renvoie la raison du rejet, ou "" si elle est valide."""
+    if pd.isna(ligne["id"]):
+        return "identifiant manquant"
+    if pd.isna(ligne["date_decision"]):
+        return "date de décision invalide"
+    if ligne["chambre"] not in CHAMBRES:
+        return "chambre hors périmètre"
+    return ""
+
+
 def transform(df):
-    """T de ETL : normaliser, mettre en quarantaine les lignes invalides, dédoublonner."""
+    """T de ETL : normaliser les dates, mettre en quarantaine les lignes invalides, dédoublonner."""
     log.debug(f"TRANSFORM | dimension avant : {df.shape}")
     df = df.copy()
     df["date_decision"] = df["date_decision"].apply(normaliser_date)
 
-    # Quarantaine (slide 41) : on isole et on journalise au lieu de supprimer en silence.
-    raison = pd.Series("", index=df.index)
-    raison[df["id"].isna()] = "identifiant manquant"
-    raison[df["date_decision"].isna()] = "date de décision invalide"
-    raison[~df["chambre"].isin(list(CHAMBRES))] = "chambre hors périmètre"
-    quarantaine = df.loc[raison != ""]
-    for i, ligne in quarantaine.iterrows():           # logs propres : id et raison seulement
-        log_quarantaine.warning(f"{ligne['date_export']} | id={ligne['id']} | {raison[i]}")
-    df = df.loc[raison == ""]
+    # Quarantaine : on isole et on journalise les lignes invalides au lieu de les supprimer en silence.
+    df["raison"] = [raison_rejet(ligne) for _, ligne in df.iterrows()]
+    quarantaine = df.loc[df["raison"] != ""]
+    for _, ligne in quarantaine.iterrows():         # logs propres : id et raison seulement
+        log_quarantaine.warning(f"{ligne['date_export']} | id={ligne['id']} | {ligne['raison']}")
+    df = df.loc[df["raison"] == "", COLONNES]
 
-    nb_doublons = int(df.duplicated("id").sum())      # déduplication (slide 16)
+    nb_doublons = int(df.duplicated("id").sum())
     df = df.drop_duplicates("id")
 
     log.info(f"TRANSFORM | valides={len(df)} | quarantaine={len(quarantaine)} | doublons du lot={nb_doublons}")
@@ -270,24 +257,26 @@ def transform(df):
 
 
 def tache_transform(ds):
-    """Lit la copie brute du staging : on peut rejouer cette étape sans rappeler l'API."""
+    """Relit la copie brute de staging/ : on peut rejouer cette étape sans rappeler l'API."""
     with open(os.path.join(STAGING, f"{ds}.json"), encoding="utf-8") as f:
         brut = aplatir(json.load(f), ds)
     propre, nb_quarantaine, nb_doublons = transform(brut)
     propre.to_csv(os.path.join(STAGING, f"{ds}_propre.csv"), sep=";", index=False)
-    enregistrer_run(ds, quarantaine=nb_quarantaine, doublons_lot=nb_doublons)
+    executer_sql("UPDATE runs SET quarantaine = :q, doublons_lot = :d WHERE date_donnees = :ds",
+                 q=nb_quarantaine, d=nb_doublons, ds=ds)
 
 
 def load(df):
-    """L de ETL : chargement incrémental idempotent, dans une transaction (slides 5 et 39)."""
+    """L de ETL, idempotent (cas « Ventes doubles ») : on n'insère que les décisions
+    dont l'id n'est pas déjà en base. Le tout dans une transaction."""
     creer_tables()
-    with engine.begin() as conn:                      # tout est écrit, ou rien
-        avant = conn.execute(text("SELECT COUNT(*) FROM decisions")).scalar()
-        if len(df):
-            conn.execute(text(UPSERT), df.to_dict("records"))
+    with engine.begin() as conn:
+        deja_en_base = pd.read_sql_query(text("SELECT id FROM decisions"), conn)["id"]
+        nouvelles = df.loc[~df["id"].isin(deja_en_base)]
+        nouvelles.to_sql("decisions", conn, if_exists="append", index=False)
         apres = conn.execute(text("SELECT COUNT(*) FROM decisions")).scalar()
-    inserees = apres - avant
-    return {"avant": avant, "apres": apres, "inserees": inserees, "doublons_evites": len(df) - inserees}
+    return {"avant": len(deja_en_base), "apres": apres,
+            "inserees": len(nouvelles), "doublons_evites": len(df) - len(nouvelles)}
 
 
 def tache_load(ds):
@@ -295,25 +284,23 @@ def tache_load(ds):
     bilan = load(df)
     log.info(f"BILAN {ds} | extraites={len(df)} | insérées={bilan['inserees']} | "
              f"doublons évités={bilan['doublons_evites']} | lignes en base {bilan['avant']} -> {bilan['apres']}")
-    # Rapprochement source / cible (slide 39)
-    with engine.connect() as conn:
-        en_base = conn.execute(text("SELECT COUNT(*) FROM decisions WHERE date_export = :ds"), {"ds": ds}).scalar()
+    # Rapprochement source / cible
+    en_base = lire_sql("SELECT COUNT(*) AS n FROM decisions WHERE date_export = :ds", ds=ds)["n"][0]
     if en_base != len(df):
         log.warning(f"CONTRÔLE load {ds} | {len(df)} décisions à charger, {en_base} en base pour ce jour")
-    enregistrer_run(ds, inserees=bilan["inserees"], doublons_evites=bilan["doublons_evites"])
+    executer_sql("UPDATE runs SET inserees = :i, doublons_evites = :d WHERE date_donnees = :ds",
+                 i=bilan["inserees"], d=bilan["doublons_evites"], ds=ds)
 
 
 def build_excel(ds):
     """Excel de 3 onglets avec les 5 KPI (to_excel, TD2 2.3)."""
-    enregistrer_run(ds, statut="OK", fin=maintenant())
-    with engine.connect() as conn:
-        jour = pd.read_sql_query(text(
-            "SELECT chambre, numero, solution, bulletin, sommaire, themes, decision_attaquee, url "
-            "FROM decisions WHERE date_export = :ds ORDER BY bulletin DESC, chambre"), conn, params={"ds": ds})
-        trente_jours = pd.read_sql_query(text(
-            "SELECT solution FROM decisions WHERE date_export > date(:ds, '-30 days') AND date_export <= :ds"),
-            conn, params={"ds": ds})
-        historique = pd.read_sql_query(text("SELECT * FROM runs ORDER BY date_donnees DESC LIMIT 10"), conn)
+    executer_sql("UPDATE runs SET statut = 'OK', fin = :fin WHERE date_donnees = :ds", fin=maintenant(), ds=ds)
+    jour = lire_sql("SELECT chambre, numero, solution, bulletin, sommaire, themes, decision_attaquee, url "
+                    "FROM decisions WHERE date_export = :ds ORDER BY bulletin DESC, chambre", ds=ds)
+    trente_jours = lire_sql("SELECT solution FROM decisions "
+                            "WHERE date_export > date(:ds, '-30 days') AND date_export <= :ds", ds=ds)
+    historique = lire_sql("SELECT * FROM runs ORDER BY date_donnees DESC LIMIT 10")
+    run = historique.loc[historique["date_donnees"] == ds].iloc[0]
 
     # Onglet « Synthèse » : KPI 1 à 3, pour les juristes
     solutions = trente_jours["solution"].str.lower()
@@ -321,9 +308,9 @@ def build_excel(ds):
     rejets = solutions.str.startswith("rejet").sum()
     taux = f"{cassations / (cassations + rejets):.0%}" if cassations + rejets else "pas de données"
     synthese = pd.DataFrame([
-        ["KPI 1 - Décisions du jour, 1re chambre civile", int((jour["chambre"] == "civ1").sum())],
-        ["KPI 1 - Décisions du jour, 2e chambre civile", int((jour["chambre"] == "civ2").sum())],
-        ["KPI 2 - À lire en priorité (publiées au Bulletin)", int(jour["bulletin"].sum())],
+        ["KPI 1 - Décisions du jour, 1re chambre civile", (jour["chambre"] == "civ1").sum()],
+        ["KPI 1 - Décisions du jour, 2e chambre civile", (jour["chambre"] == "civ2").sum()],
+        ["KPI 2 - À lire en priorité (publiées au Bulletin)", jour["bulletin"].sum()],
         ["KPI 3 - Taux de cassation sur 30 jours", taux],
     ], columns=["Indicateur", "Valeur"])
     if MODE == "mock":
@@ -335,12 +322,10 @@ def build_excel(ds):
     jour.columns = ["Chambre", "Numéro", "Solution", "À lire en priorité", "Sommaire",
                     "Thèmes", "Décision attaquée", "Lien"]
 
-    # Onglet « Rapport du run » : KPI 4 (complétude) et 5 (statut), pour la fiabilité
-    run = historique.loc[historique["date_donnees"] == ds].iloc[0]
+    # Onglet « Rapport du run » : KPI 4 (complétude) et KPI 5 (statut), pour la fiabilité
     chargees = run["inserees"] + run["doublons_evites"]
     completude = chargees / run["total_api"] if run["total_api"] else 1
-    duree = (datetime.fromisoformat(run["fin"]) - datetime.fromisoformat(run["debut"])).seconds \
-        if run["debut"] else ""
+    duree = (datetime.fromisoformat(run["fin"]) - datetime.fromisoformat(run["debut"])).seconds
     rapport = pd.DataFrame([
         ["Date des données", ds],
         ["KPI 5 - Statut du run", run["statut"]],
@@ -361,15 +346,15 @@ def build_excel(ds):
         jour.to_excel(excel, sheet_name="Décisions du jour", index=False)
         rapport.to_excel(excel, sheet_name="Rapport du run", index=False)
         historique.to_excel(excel, sheet_name="Rapport du run", index=False, startrow=len(rapport) + 3)
-    shutil.copy(fichier, DERNIER_EXCEL)        # dernier Excel valide, envoyé en mode dégradé
+    shutil.copy(fichier, DERNIER_EXCEL)         # dernier Excel valide, renvoyé en mode dégradé
     log.info(f"EXCEL {ds} | {fichier} | sha256={sha256(fichier)}")
 
 
 def alerte_api_down(ds):
     """Branche dégradée : on journalise, on alerte et on renvoie le dernier Excel valide."""
-    enregistrer_run(ds, statut="DÉGRADÉ", fin=maintenant())
+    executer_sql("UPDATE runs SET statut = 'DÉGRADÉ', fin = :fin WHERE date_donnees = :ds", fin=maintenant(), ds=ds)
     if not os.path.exists(DERNIER_EXCEL):
-        raise FileNotFoundError("Aucun Excel précédent à envoyer")
+        raise FileNotFoundError("Aucun Excel précédent à envoyer : lancer d'abord un run normal")
     log.error(f"MODE DÉGRADÉ {ds} | données non à jour, envoi du dernier Excel valide")
 
 
@@ -380,4 +365,5 @@ def simuler_mail(sujet):
 
 def echec(context):
     """on_failure_callback : le run passe en KO (KPI 5)."""
-    enregistrer_run(context["ds"], statut="KO", fin=maintenant())
+    executer_sql("UPDATE runs SET statut = 'KO', fin = :fin WHERE date_donnees = :ds",
+                 fin=maintenant(), ds=context["ds"])

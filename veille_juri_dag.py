@@ -25,15 +25,15 @@ default_args = {
     "owner": "maxime.barreau",
     "email": DESTINATAIRES,
     "email_on_failure": ENVOI_MAIL,           # mail automatique en cas d'échec (TD3 3.5.2)
-    "retries": 3,                             # relances en cas de plantage (TD3 3.3.1)
+    "retries": 2,                             # relance d'une tâche qui plante (TD3 3.3.1)
     "retry_delay": timedelta(seconds=10),
-    "retry_exponential_backoff": 2.0,         # délai doublé à chaque essai : 10 s, 20 s, 40 s minimum (slide 43)
     "on_failure_callback": etl.echec,         # statut KO dans la table runs
 }
 
 
 def mail(task_id, sujet, message):
-    """EmailOperator (TD3 3.4.3) avec le dernier Excel en pièce jointe."""
+    """EmailOperator (TD3 3.4.3) avec le dernier Excel en pièce jointe.
+    Sans compte SEL configuré (ENVOI_MAIL=0), le mail est seulement écrit dans les logs."""
     if ENVOI_MAIL:
         return EmailOperator(task_id=task_id, to=DESTINATAIRES, subject=sujet,
                              html_content=message, files=[etl.DERNIER_EXCEL])
@@ -43,7 +43,7 @@ def mail(task_id, sujet, message):
 with DAG(
     "veille_juri",
     default_args=default_args,
-    # Tous les jours à 7 h ; l'intervalle fait que {{ ds }} est la veille.
+    # Tous les jours à 7 h ; avec cet intervalle, {{ ds }} est la date de la veille.
     schedule=CronDataIntervalTimetable("0 7 * * *", timezone="Europe/Paris"),
     start_date=datetime(2026, 12, 1),
     catchup=False,

@@ -2,7 +2,7 @@
 
 On charge deux fois les mêmes 14 décisions, dans une base en mémoire
 (data_warehouse.sqlite n'est pas modifiée) :
-  1) avec notre load (upsert sur l'id)          -> 14 puis 14 lignes
+  1) avec notre load (on ignore les id déjà en base) -> 14 puis 14 lignes
   2) avec un to_sql(if_exists="append") naïf    -> 14 puis 28 lignes
 """
 import json
@@ -16,7 +16,7 @@ etl.engine = create_engine("sqlite://")
 with open(os.path.join(etl.DATA, "export_2026-12-08.json"), encoding="utf-8") as f:
     propre, _, _ = etl.transform(etl.aplatir(json.load(f), "2026-12-08"))
 
-print("1) Notre load (upsert sur l'id), lancé deux fois :")
+print("1) Notre load (on ignore les id déjà en base), lancé deux fois :")
 for essai in (1, 2):
     bilan = etl.load(propre)
     print(f"   run {essai} : {bilan['avant']} -> {bilan['apres']} lignes en base, "
