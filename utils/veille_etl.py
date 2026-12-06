@@ -168,7 +168,7 @@ def extract(ds):
     else:
         reponse = appeler_api("/export", params={
             "jurisdiction": "cc", "chamber": list(CHAMBRES), "date_type": "creation",
-            "date_start": ds, "date_end": ds, "batch_size": 1000})
+            "date_start": ds, "date_end": ds, "batch": 0, "batch_size": 1000})
 
     decisions = reponse.get("results", [])
     for decision in decisions:                  # minimisation : pas de texte intégral

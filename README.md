@@ -46,6 +46,7 @@ uv pip install -r requirements.txt
 
 cp .env.example .env      # puis compléter le .env
 source .env               # à refaire dans chaque nouveau terminal
+airflow db migrate        # crée ou met à jour la base interne d'Airflow (une seule fois)
 airflow standalone        # interface sur http://localhost:8080
 ```
 
@@ -54,7 +55,9 @@ Le `.env` remplace les modifications de `airflow.cfg` du TD3 (`dags_folder`, `lo
 
 - `MODE=mock` (par défaut) : les réponses de l'API sont lues dans `data/` (décisions **fictives**).
   Aucun compte PISTE n'est nécessaire.
-- `MODE=piste` : vraie API Judilibre. Il faut renseigner `PISTE_CLIENT_ID` et `PISTE_CLIENT_SECRET`.
+- `MODE=piste` : vraie API Judilibre (sandbox PISTE). Il faut renseigner `PISTE_CLIENT_ID` et
+  `PISTE_CLIENT_SECRET` (section « OAuth Credentials » de l'application PISTE, après avoir accepté
+  les CGU de Judilibre et ajouté l'API à l'application). Test : `airflow dags test veille_juri 2026-12-03`.
 - `ENVOI_MAIL=1` : envoi réel avec le compte SEL. Avec `ENVOI_MAIL=0`, le mail est seulement
   écrit dans `logs/pipeline.log`.
 
