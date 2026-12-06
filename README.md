@@ -34,8 +34,10 @@ et statut **KO** dans la table `runs`.
 | Onglet | Contenu |
 |---|---|
 | **Synthèse** | KPI 1 : décisions du jour par chambre. KPI 2 : décisions à lire en priorité (publiées au Bulletin). KPI 3 : taux de cassation sur 30 jours = cassations ÷ (cassations + rejets) |
-| **Décisions du jour** | Une ligne par décision, celles publiées au Bulletin en premier |
-| **Rapport du run** | KPI 4 : complétude = chargées ÷ annoncées par l'API. KPI 5 : statut (OK, DÉGRADÉ, KO), tentatives d'appel à l'API, durée. Historique des 10 derniers runs |
+| **Décisions du jour** | Une ligne par décision (date, chambre, numéro, solution, sommaire, thèmes, décision attaquée, lien). Celles publiées au Bulletin sont en premier et surlignées en jaune |
+| **Rapport du run** | KPI 4 : complétude = chargées ÷ annoncées par l'API. KPI 5 : statut (OK, DÉGRADÉ, KO), tentatives d'appel à l'API, durée. Historique des 10 derniers runs. Statut en vert si OK, en rouge sinon |
+
+Mise en forme avec openpyxl : en-têtes colorés, largeur des colonnes, texte renvoyé à la ligne, filtres, en-tête figé, liens cliquables. Comme l'exigent les CGU de Judilibre, les onglets Synthèse et Décisions du jour citent la source, « base Open Data de la Cour de cassation (API Judilibre) », et la Synthèse donne la date d'extraction.
 
 ## Installation 
 ```bash
