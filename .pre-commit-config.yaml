@@ -1,4 +1,4 @@
-# Scan des dépôts avec gitleaks (slide 48). Installation : pre-commit install
+# Scan des secrets avec gitleaks avant chaque commit. Installation : pre-commit install
 repos:
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.1

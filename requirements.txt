@@ -1,5 +1,5 @@
 -c https://raw.githubusercontent.com/apache/airflow/constraints-3.3.2/constraints-3.12.txt
-# Comme au TD3 : 1er "constraints-" = version d'Airflow, 2e = version de Python (python -V).
+# Dans l'URL : 1er "constraints-" = version d'Airflow, 2e = version de Python (python -V).
 apache-airflow==3.3.2
 apache-airflow-providers-standard
 apache-airflow-providers-smtp

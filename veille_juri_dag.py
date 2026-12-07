@@ -1,4 +1,4 @@
-"""DAG « veille_juri » : veille jurisprudentielle quotidienne (TD3).
+"""DAG « veille_juri » : veille jurisprudentielle quotidienne.
 
                 ┌─► extract ─► transform ─► load ─► build_excel ─► send_mail
     check_api ──┤
@@ -6,17 +6,20 @@
 
 Chaque matin à 7 h, le DAG traite les décisions de la veille ({{ ds }}) des 1re et
 2e chambres civiles de la Cour de cassation et envoie un Excel aux juristes.
+Le code de chaque tâche est dans le dossier utils/ (un fichier par étape).
 """
 import os
 from datetime import datetime, timedelta
 
-# Airflow 3 : mêmes classes qu'au TD3, rangées dans de nouveaux modules.
+# Opérateurs Airflow 3
 from airflow.providers.smtp.operators.smtp import EmailOperator
 from airflow.providers.standard.operators.python import BranchPythonOperator, PythonOperator
 from airflow.sdk import DAG
 from airflow.timetables.interval import CronDataIntervalTimetable
 
-from utils import veille_etl as etl
+# Une tâche = une fonction, rangée dans le fichier de son étape (dossier utils/)
+from utils import alertes, api, chargement, extraction, rapport_excel, transformation
+from utils.config import DERNIER_EXCEL
 
 DESTINATAIRES = os.environ.get("MAIL_DESTINATAIRES", "")
 ENVOI_MAIL = os.environ.get("ENVOI_MAIL") == "1"
@@ -24,20 +27,20 @@ ENVOI_MAIL = os.environ.get("ENVOI_MAIL") == "1"
 default_args = {
     "owner": "maxime.barreau",
     "email": DESTINATAIRES,
-    "email_on_failure": ENVOI_MAIL,           # mail automatique en cas d'échec (TD3 3.5.2)
-    "retries": 2,                             # relance d'une tâche qui plante (TD3 3.3.1)
+    "email_on_failure": ENVOI_MAIL,           # mail automatique en cas d'échec
+    "retries": 2,                             # relance d'une tâche qui plante
     "retry_delay": timedelta(seconds=10),
-    "on_failure_callback": etl.echec,         # statut KO dans la table runs
+    "on_failure_callback": alertes.echec,     # statut KO dans la table runs
 }
 
 
 def mail(task_id, sujet, message):
-    """EmailOperator (TD3 3.4.3) avec le dernier Excel en pièce jointe.
+    """EmailOperator avec le dernier Excel en pièce jointe.
     Sans compte SEL configuré (ENVOI_MAIL=0), le mail est seulement écrit dans les logs."""
     if ENVOI_MAIL:
         return EmailOperator(task_id=task_id, to=DESTINATAIRES, subject=sujet,
-                             html_content=message, files=[etl.DERNIER_EXCEL])
-    return PythonOperator(task_id=task_id, python_callable=etl.simuler_mail, op_kwargs={"sujet": sujet})
+                             html_content=message, files=[DERNIER_EXCEL])
+    return PythonOperator(task_id=task_id, python_callable=alertes.simuler_mail, op_kwargs={"sujet": sujet})
 
 
 with DAG(
@@ -48,15 +51,15 @@ with DAG(
     start_date=datetime(2026, 12, 1),
     catchup=False,
 ) as dag:
-    check_api = BranchPythonOperator(task_id="check_api", python_callable=etl.check_api)
-    extract = PythonOperator(task_id="extract", python_callable=etl.extract)
-    transform = PythonOperator(task_id="transform", python_callable=etl.tache_transform)
-    load = PythonOperator(task_id="load", python_callable=etl.tache_load)
-    build_excel = PythonOperator(task_id="build_excel", python_callable=etl.build_excel)
+    check_api = BranchPythonOperator(task_id="check_api", python_callable=api.check_api)
+    extract = PythonOperator(task_id="extract", python_callable=extraction.extract)
+    transform = PythonOperator(task_id="transform", python_callable=transformation.tache_transform)
+    load = PythonOperator(task_id="load", python_callable=chargement.tache_load)
+    build_excel = PythonOperator(task_id="build_excel", python_callable=rapport_excel.build_excel)
     send_mail = mail("send_mail", "Veille jurisprudentielle du {{ ds }}",
                      "Bonjour, vous trouverez la veille du {{ ds }} en pièce jointe.")
 
-    alerte_api_down = PythonOperator(task_id="alerte_api_down", python_callable=etl.alerte_api_down)
+    alerte_api_down = PythonOperator(task_id="alerte_api_down", python_callable=alertes.alerte_api_down)
     send_mail_degrade = mail("send_mail_degrade", "DONNÉES NON À JOUR - veille du {{ ds }}",
                              "L'API Judilibre ne répond pas. Ci-joint la dernière veille valide.")
 

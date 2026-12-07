@@ -1,4 +1,4 @@
-"""Démo du cas « Ventes doubles » (slides 52 et 55). Lancer : python demo_ventes_doubles.py
+"""Démo du cas « Ventes doubles ». Lancer : python demo_ventes_doubles.py
 
 On charge deux fois les mêmes 14 décisions, dans une base en mémoire
 (data_warehouse.sqlite n'est pas modifiée) :
@@ -10,21 +10,24 @@ import os
 
 from sqlalchemy import create_engine, text
 
-from utils import veille_etl as etl
+from utils import base
+from utils.chargement import load
+from utils.config import DATA
+from utils.transformation import aplatir, transform
 
-etl.engine = create_engine("sqlite://")
-with open(os.path.join(etl.DATA, "export_2026-12-08.json"), encoding="utf-8") as f:
-    propre, _, _ = etl.transform(etl.aplatir(json.load(f), "2026-12-08"))
+base.engine = create_engine("sqlite://")
+with open(os.path.join(DATA, "export_2026-12-08.json"), encoding="utf-8") as f:
+    propre, _, _ = transform(aplatir(json.load(f), "2026-12-08"))
 
 print("1) Notre load (on ignore les id déjà en base), lancé deux fois :")
 for essai in (1, 2):
-    bilan = etl.load(propre)
+    bilan = load(propre)
     print(f"   run {essai} : {bilan['avant']} -> {bilan['apres']} lignes en base, "
           f"{bilan['doublons_evites']} doublons évités")
 
 print('2) Load naïf to_sql(if_exists="append"), lancé deux fois :')
 for essai in (1, 2):
-    propre.to_sql("decisions_naif", etl.engine, if_exists="append", index=False)
-    with etl.engine.connect() as conn:
+    propre.to_sql("decisions_naif", base.engine, if_exists="append", index=False)
+    with base.engine.connect() as conn:
         lignes = conn.execute(text("SELECT COUNT(*) FROM decisions_naif")).scalar()
     print(f"   run {essai} : {lignes} lignes en base")
